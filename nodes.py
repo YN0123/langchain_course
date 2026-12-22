@@ -3,6 +3,7 @@ from langgraph.graph import MessagesState
 from langgraph.prebuilt import ToolNode
 
 from react import llm, tools
+from langfuse import observe
 
 load_dotenv()
 
@@ -11,6 +12,7 @@ You are a helpful assistant that can use tools to answer questions.
 """
 
 
+@observe(name="agent_reasoning")
 def run_agent_reasoning(state: MessagesState) -> MessagesState:
     """
     Run the agent reasoning node.
@@ -19,3 +21,6 @@ def run_agent_reasoning(state: MessagesState) -> MessagesState:
         [{"role": "system", "content": SYSTEM_MESSAGE}, *state["messages"]]
     )
     return {"messages": [response]}
+
+
+tool_node = ToolNode(tools)
